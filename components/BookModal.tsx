@@ -65,6 +65,7 @@ export function BookModal({ book, onClose }: BookModalProps) {
   // New States to manage the view swap
   const [isReserving, setIsReserving] = useState(false);
   const [activeTab, setActiveTab] = useState<"manual" | "upload">("manual");
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   if (!book) return null;
 
@@ -76,6 +77,7 @@ export function BookModal({ book, onClose }: BookModalProps) {
   // Reset view when closing
   const handleClose = () => {
     setIsReserving(false);
+    setIsSubmitted(false); // 👈 important
     onClose();
   };
 
@@ -311,7 +313,44 @@ export function BookModal({ book, onClose }: BookModalProps) {
 
                       {/* Content Area */}
                       <div className="flex-1 overflow-y-auto pr-1">
-                        {activeTab === "manual" ? (
+                        {isSubmitted ? (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="flex flex-col items-center justify-center h-full text-center"
+                          >
+                            <div
+                              className="p-5 rounded-full mb-4"
+                              style={{
+                                background: "color-mix(in srgb, var(--accent) 15%, transparent)",
+                              }}
+                            >
+                              <CheckCircle2 size={40} style={{ color: "var(--accent)" }} />
+                            </div>
+
+                            <h3
+                              className="text-xl font-bold mb-2"
+                              style={{ color: "var(--text-primary)" }}
+                            >
+                              Reservation Successful 🎉
+                            </h3>
+
+                            <p
+                              className="text-sm mb-6 max-w-xs"
+                              style={{ color: "var(--text-secondary)" }}
+                            >
+                              Your request has been submitted successfully. You’ll be notified once the book is ready for pickup.
+                            </p>
+
+                            <button
+                              onClick={handleClose}
+                              className="px-6 py-2.5 rounded-lg text-sm font-semibold text-white hover:opacity-90 transition-all"
+                              style={{ background: "var(--accent)" }}
+                            >
+                              Done
+                            </button>
+                          </motion.div>
+                        ) : activeTab === "manual" ? (
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {[
                               { label: "Roll No", placeholder: "e.g. 23-AI-45", icon: Hash },
@@ -350,6 +389,7 @@ export function BookModal({ book, onClose }: BookModalProps) {
                       </div>
 
                       <button
+                        onClick={() => setIsSubmitted(true)}
                         className="w-full py-3.5 mt-6 rounded-xl font-bold text-sm text-white shadow-lg shadow-[var(--accent)]/20 hover:opacity-90 active:scale-[0.98] transition-all"
                         style={{ background: "var(--accent)" }}
                       >
