@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#080C14;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#111D33;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A853;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#D4A853;stop-opacity:0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Glow ellipse -->
+  <ellipse cx="600" cy="200" rx="500" ry="250" fill="url(#glow)"/>
+
+  <!-- Grid pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+  </pattern>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Logo icon -->
+  <rect x="540" y="140" width="60" height="60" rx="14" fill="#D4A853"/>
+  <text x="570" y="183" font-family="Georgia, serif" font-size="32" fill="white" text-anchor="middle">📖</text>
+
+  <!-- Title -->
+  <text x="600" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#F0EBE3" text-anchor="middle" letter-spacing="-2">UniLib</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="350" font-family="system-ui, sans-serif" font-size="28" fill="#8B8FA8" text-anchor="middle">Modern University Library Portal</text>
+
+  <!-- Description -->
+  <text x="600" y="420" font-family="system-ui, sans-serif" font-size="20" fill="#555B72" text-anchor="middle">Search · Browse · Reserve · Discover</text>
+
+  <!-- Bottom accent line -->
+  <rect x="480" y="470" width="240" height="3" rx="2" fill="#D4A853" opacity="0.6"/>
+
+  <!-- Stats pills -->
+  <rect x="280" y="510" width="180" height="44" rx="22" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.3)" stroke-width="1"/>
+  <text x="370" y="538" font-family="system-ui, sans-serif" font-size="16" fill="#D4A853" text-anchor="middle">50,000+ Books</text>
+
+  <rect x="510" y="510" width="180" height="44" rx="22" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.3)" stroke-width="1"/>
+  <text x="600" y="538" font-family="system-ui, sans-serif" font-size="16" fill="#D4A853" text-anchor="middle">12,000+ eBooks</text>
+
+  <rect x="740" y="510" width="180" height="44" rx="22" fill="rgba(212,168,83,0.1)" stroke="rgba(212,168,83,0.3)" stroke-width="1"/>
+  <text x="830" y="538" font-family="system-ui, sans-serif" font-size="16" fill="#D4A853" text-anchor="middle">Real-time Search</text>
+</svg>
