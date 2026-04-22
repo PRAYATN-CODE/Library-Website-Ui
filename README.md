@@ -1,6 +1,6 @@
 # 📚 UniLib — Modern University Library Portal
 
-A high-performance, beautifully designed university library portal built with **Next.js 14 App Router**, **Tailwind CSS**, and **Framer Motion**. Solves every pain-point of traditional OPAC/SOUL library systems with a modern, glassmorphic UI and real-time API integration.
+A high-performance, beautifully designed university library portal built with **Next.js 14 App Router**, **Tailwind CSS**, and **Framer Motion**. Solves every pain-point of traditional OPAC/SOUL library systems with a modern, glassmorphic UI, real-time API integration, and an AI-powered chatbot assistant.
 
 ---
 
@@ -14,8 +14,7 @@ A high-performance, beautifully designed university library portal built with **
 | 📱 **Fully Responsive** | Mobile-first design with a slide-out drawer for filters |
 | 🌓 **Dark / Light Mode** | System-aware with toggle, persisted via `next-themes` |
 | ✍️ **Typewriter Hero** | Cycling animated search prompts |
-| 🗂️ **Book Detail Modal** | Location, ISBN, publisher, subjects, reserve button |
-| 🏎️ **Performance-first** | Server Components, ISR caching, `next/image` optimisation |
+| 🗂️ **Book Detail Modal** | Location, ISBN, publisher, subjects, reserve button || 🤖 **AI Library Assistant** | LibraBot chatbot for book recommendations, shelf locations, and availability || 🏎️ **Performance-first** | Server Components, ISR caching, `next/image` optimisation |
 | 🔒 **Perfect SEO** | Metadata API, Open Graph, Twitter Cards, JSON-LD, sitemap, robots |
 | ♿ **Accessible** | ARIA labels, skip-to-content, keyboard navigation, focus rings |
 
@@ -144,6 +143,7 @@ unilib/
 │   ├── BookCard.tsx        # Animated book card with availability badge
 │   ├── BookModal.tsx       # Full-detail book modal overlay
 │   ├── FilterSidebar.tsx   # Collapsible filter panel (categories, avail, sort)
+│   ├── AiChatbot.tsx       # Floating AI assistant chatbot (LibraBot)
 │   └── Footer.tsx          # Site footer with links
 │
 ├── lib/
@@ -280,7 +280,8 @@ shelf:        await db.books.getShelfLocation(doc.key),
 1. **Emphasise the Glassmorphism** — use the dark mode toggle in front of judges
 2. **Show live search** — type a query and watch cards animate in instantly
 3. **Click a book card** — the detail modal with shelf location is impressive
-4. **Mobile demo** — resize the window to show the responsive drawer
+4. **Demo the AI chatbot** — ask LibraBot for book recommendations and shelf locations
+5. **Mobile demo** — resize the window to show the responsive drawer
 5. **Compare to SOUL/OPAC** — have a screenshot of the old system ready
 
 ---
