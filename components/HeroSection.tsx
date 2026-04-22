@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Search, Sparkles, ArrowRight, BookOpen, Users, Database } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowRight, BookOpen, Database, Search, Sparkles, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 /* Typewriter cycling words */
 const CYCLING_WORDS = [
@@ -20,24 +19,24 @@ const CYCLING_WORDS = [
 
 /* Stats row */
 const STATS = [
-  { icon: BookOpen, value: "50,000+", label: "Books Available"  },
+  { icon: BookOpen, value: "50,000+", label: "Books Available" },
   { icon: Database, value: "12,000+", label: "Digital Resources" },
-  { icon: Users,    value: "8,400+",  label: "Active Members"    },
+  { icon: Users, value: "8,400+", label: "Active Members" },
 ];
 
 /* Floating book particles (decorative) */
 const FLOATERS = [
-  { top: "15%", left: "8%",  size: 28, delay: 0    },
-  { top: "70%", left: "5%",  size: 20, delay: 0.5  },
-  { top: "25%", right: "6%", size: 32, delay: 1.0  },
-  { top: "60%", right: "8%", size: 22, delay: 1.5  },
-  { top: "45%", left: "3%",  size: 18, delay: 0.8  },
-  { top: "80%", right: "4%", size: 16, delay: 0.3  },
+  { top: "15%", left: "8%", size: 28, delay: 0 },
+  { top: "70%", left: "5%", size: 20, delay: 0.5 },
+  { top: "25%", right: "6%", size: 32, delay: 1.0 },
+  { top: "60%", right: "8%", size: 22, delay: 1.5 },
+  { top: "45%", left: "3%", size: 18, delay: 0.8 },
+  { top: "80%", right: "4%", size: 16, delay: 0.3 },
 ];
 
 export function HeroSection() {
-  const router  = useRouter();
-  const [query, setQuery]   = useState("");
+  const router = useRouter();
+  const [query, setQuery] = useState("");
   const [wordIdx, setWordIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -45,9 +44,9 @@ export function HeroSection() {
 
   /* Typewriter effect */
   useEffect(() => {
-    const word    = CYCLING_WORDS[wordIdx];
-    const speed   = isDeleting ? 40 : 80;
-    const pause   = 2000;
+    const word = CYCLING_WORDS[wordIdx];
+    const speed = isDeleting ? 40 : 80;
+    const pause = 2000;
 
     if (!isDeleting && displayed === word) {
       timerRef.current = setTimeout(() => setIsDeleting(true), pause);
@@ -82,7 +81,7 @@ export function HeroSection() {
     >
       {/* ── Background layers ── */}
       <div
-        className="absolute inset-0 bg-grid-dark dark:bg-grid-dark bg-grid-light"
+        className="absolute inset-0 dark:bg-grid-dark bg-grid-light"
         style={{ backgroundSize: "40px 40px" }}
         aria-hidden
       />
@@ -94,18 +93,18 @@ export function HeroSection() {
           key={i}
           className="absolute hidden lg:flex items-center justify-center rounded-xl glass"
           style={{
-            top:    f.top,
-            left:   (f as any).left,
-            right:  (f as any).right,
-            width:  f.size * 2,
+            top: f.top,
+            left: (f as any).left,
+            right: (f as any).right,
+            width: f.size * 2,
             height: f.size * 2,
           }}
           animate={{ y: [0, -12, 0], rotate: [0, 3, -3, 0] }}
           transition={{
             duration: 6 + i * 0.7,
-            delay:    f.delay,
-            repeat:   Infinity,
-            ease:     "easeInOut",
+            delay: f.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
           }}
           aria-hidden
         >
@@ -179,22 +178,25 @@ export function HeroSection() {
           onSubmit={handleSearch}
           role="search"
           aria-label="Search the library catalog"
-          className="relative max-w-2xl mx-auto mb-12"
+          className="relative w-full max-w-2xl mx-auto mb-10 sm:mb-12 px-3 sm:px-0"
         >
           <div
-            className="flex items-center gap-3 px-5 py-4 rounded-2xl border shadow-glass transition-all focus-within:shadow-gold"
+            className="flex items-center gap-2 sm:gap-3 px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl border shadow-glass transition-all duration-300 focus-within:shadow-gold focus-within:scale-[1.01]"
             style={{
-              background:   "var(--glass-bg)",
-              borderColor:  "var(--border-strong)",
+              background: "var(--glass-bg)",
+              borderColor: "var(--border-strong)",
               backdropFilter: "blur(16px)",
             }}
           >
+            {/* Icon */}
             <Search
-              size={20}
-              className="flex-shrink-0"
+              size={18}
+              className="flex-shrink-0 opacity-80"
               style={{ color: "var(--text-muted)" }}
               aria-hidden
             />
+
+            {/* Input */}
             <label htmlFor="hero-search" className="sr-only">
               Search books, authors, subjects
             </label>
@@ -203,35 +205,46 @@ export function HeroSection() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search books, authors, ISBN, subjects…"
-              className="flex-1 bg-transparent text-base outline-none placeholder:text-[var(--text-muted)]"
+              placeholder="Search books, authors, ISBN..."
+              className="flex-1 bg-transparent text-sm sm:text-base outline-none placeholder:opacity-70"
               style={{ color: "var(--text-primary)" }}
               autoComplete="off"
             />
+
+            {/* Button */}
             <button
               type="submit"
-              className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 hover:scale-105 active:scale-[0.97]"
+              className="flex-shrink-0 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 hover:scale-105 active:scale-[0.96]"
               style={{ background: "var(--accent)" }}
               aria-label="Search the catalog"
             >
-              Search
-              <ArrowRight size={15} aria-hidden />
+              <span className="hidden sm:inline">Search</span>
+              <ArrowRight size={14} aria-hidden />
             </button>
           </div>
 
           {/* Quick-search tags */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-3">
-            <span className="text-xs" style={{ color: "var(--text-muted)" }}>Popular:</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 px-2">
+            <span
+              className="text-[11px] sm:text-xs"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Popular:
+            </span>
+
             {["Machine Learning", "Physics", "Law", "Python"].map((tag) => (
               <button
                 key={tag}
                 type="button"
-                onClick={() => router.push(`/catalog?q=${encodeURIComponent(tag)}`)}
-                className="px-3 py-1 rounded-full text-xs border transition-all hover:scale-105"
+                onClick={() =>
+                  router.push(`/catalog?q=${encodeURIComponent(tag)}`)
+                }
+                className="px-3 py-1 rounded-full text-[11px] sm:text-xs border transition-all duration-200 hover:scale-105 hover:shadow-sm active:scale-95"
                 style={{
                   borderColor: "var(--border)",
-                  color:       "var(--text-secondary)",
-                  background:  "color-mix(in srgb, var(--bg-elevated) 60%, transparent)",
+                  color: "var(--text-secondary)",
+                  background:
+                    "color-mix(in srgb, var(--bg-elevated) 60%, transparent)",
                 }}
               >
                 {tag}

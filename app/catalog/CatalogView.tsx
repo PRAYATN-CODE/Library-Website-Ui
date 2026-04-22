@@ -1,25 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useState, useCallback } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  SlidersHorizontal,
-  X,
-  Search,
-  Loader2,
-  BookOpen,
-  Grid3X3,
-  List,
-  RefreshCcw,
-} from "lucide-react";
-import type { Book, FilterState } from "@/types/book";
-import type { BookCategory } from "@/types/book";
-import { searchBooks, applyFilters, CATEGORY_QUERIES } from "@/lib/openLibrary";
 import { BookCard } from "@/components/BookCard";
 import { BookModal } from "@/components/BookModal";
 import { FilterSidebar } from "@/components/FilterSidebar";
+import { applyFilters, CATEGORY_QUERIES, searchBooks } from "@/lib/openLibrary";
 import { cn } from "@/lib/utils";
+import type { Book, BookCategory, FilterState } from "@/types/book";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  BookOpen,
+  Grid3X3,
+  List,
+  Loader2,
+  RefreshCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 /* Default filter values */
 const DEFAULT_FILTERS: FilterState = {
@@ -153,7 +152,7 @@ export default function CatalogView() {
         className="pt-24 pb-8 px-4 border-b"
         style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
       >
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1400px] mx-auto">
           <h1
             className="font-display text-3xl sm:text-4xl font-bold mb-2"
             style={{ color: "var(--text-primary)" }}
@@ -208,7 +207,7 @@ export default function CatalogView() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex gap-7">
           {/* ── Desktop Sidebar ── */}
           <aside className="hidden lg:block w-64 flex-shrink-0">
