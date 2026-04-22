@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+// @ts-ignore
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { AiChatbot } from "@/components/AiChatbot"; // ← NEW
 
 /* ─── SEO Metadata ───────────────────────────────────────────── */
 export const metadata: Metadata = {
@@ -104,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main-content">{children}</main>
           <Footer />
+          <AiChatbot /> {/* ← NEW: Floating AI assistant, renders above everything */}
         </Providers>
       </body>
     </html>
